@@ -1,0 +1,43 @@
+/* ROS Blocks Humble — forest/slate identity tokens.
+   Green is muted; hierarchy comes from surfaces and thin structural rules. */
+:root {
+  --brand-page: #111d19;
+  --brand-header: #111d19;
+  --brand-toolbox: #1b2923;
+  --brand-surface: #22332b;
+  --brand-surface-raised: #283a32;
+  --brand-surface-hover: #31453a;
+  --brand-canvas: #101915;
+  --brand-console: #0d1511;
+
+  --brand-text: #f0f4f0;
+  --brand-text-muted: #cbd6ce;
+  --brand-text-subtle: #a5b3a9;
+  --brand-border: #8a9c90;
+  --brand-border-soft: #45574c;
+  --brand-focus: #d8e7dc;
+
+  /* Green roles; legacy aliases keep component references working. */
+  --brand-green: #a5b3a9;
+  --brand-green-action: #536f5b;
+  --brand-green-hover: #58745f;
+  --brand-green-selected: #31453a;
+  --brand-green-secondary: #93b89e;
+  --brand-violet: var(--brand-green);
+  --brand-violet-action: var(--brand-green-action);
+  --brand-violet-hover: var(--brand-green-hover);
+  --brand-violet-selected: var(--brand-green-selected);
+  --brand-magenta: var(--brand-green-secondary);
+  --brand-simulation: #405a49;
+  --brand-success: #84b6a1;
+  --brand-error: #d88791;
+
+  /* Compact workbench geometry: hairline separators and a single active rule. */
+  --brand-radius-control: 4px;
+  --brand-radius-panel: 6px;
+  --brand-border-width: 1px;
+  --brand-active-rule-width: 2px;
+  --brand-category-stripe-width: 3px;
+  --brand-gap-control: 4px;
+  --brand-gap-panel: 8px;
+}

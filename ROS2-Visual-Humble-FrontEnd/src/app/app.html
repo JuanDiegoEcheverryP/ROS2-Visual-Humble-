@@ -1,0 +1,67 @@
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="ROS Blocks Humble, inicio">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M20 5.5a14.5 14.5 0 1 0 14.1 18h-6.4a8.4 8.4 0 1 1 .1-7H35A14.5 14.5 0 0 0 20 5.5Z" fill="currentColor"/><circle cx="29.5" cy="10.5" r="3.5" fill="currentColor"/><path d="M20 16.2v7.6m-3.8-3.8h7.6" stroke="var(--brand-toolbox)" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+      <span class="brand-name">ROS<span>Blocks</span></span><span class="version-chip">HUMBLE HAWKSBILL</span>
+    </a>
+    <div class="top-actions">
+      <button class="toolbar-button" type="button" title="Guardar espacio de trabajo"><span>Save workspace</span></button>
+      <button class="toolbar-button" type="button" title="Cargar espacio de trabajo"><span>Load workspace</span></button>
+      <button class="toolbar-button export" type="button" title="Exportar proyecto"><span>Export project</span></button>
+      <button class="help-button" type="button" aria-label="Ayuda">Help</button>
+    </div>
+  </header>
+
+  <main #studioLayout class="studio-layout">
+    <aside class="toolbox panel">
+      <div class="panel-heading toolbox-heading"><h1>ROS 2 Blocks</h1><button class="icon-button" type="button" aria-label="Contraer menú">‹</button></div>
+      <label class="search-box"><span aria-hidden="true">⌕</span><input type="search" placeholder="Buscar bloques de Turtlesim…" aria-label="Buscar bloques de Turtlesim" (input)="filterBlocks($event)"></label>
+      <div class="category-label">CATEGORÍA</div>
+      <nav class="category-list" aria-label="Categoría de bloques">
+        @for (category of categories; track category.name) {
+          <button class="category-item" [class.selected]="selectedCategory === category.name" type="button" (click)="selectCategory(category.name)">
+            <span>{{ category.name }}</span>
+          </button>
+        }
+      </nav>
+    </aside>
+
+    <section class="editor panel" aria-label="Editor visual de bloques">
+      <div class="workspace-tabs" role="tablist" aria-label="Nodos del proyecto">
+        <div class="tabs-scroll">
+          @for (node of nodes; track node.id) {
+            <div class="node-tab" [class.active]="activeNode === node.id" role="tab" tabindex="0" [attr.aria-selected]="activeNode === node.id" (click)="selectNode(node.id)" (keydown.enter)="selectNode(node.id)">
+              <span>{{ node.name }}</span><button class="tab-play" type="button" title="Ejecutar nodo" disabled>▶</button><button class="tab-close" type="button" aria-label="Cerrar nodo" [disabled]="nodes.length === 1" (click)="closeNode($event, node.id)">×</button>
+            </div>
+          }
+          <button class="add-tab" type="button" (click)="addNode()" aria-label="Añadir nodo">＋</button>
+        </div>
+        <button class="run-workspace" type="button" title="Ejecutar workspace" disabled>▶</button>
+      </div>
+      <div class="editor-toolbar"><div class="editor-title"><strong>{{ activeNodeName }}</strong><small>Blockly · Python</small></div><div class="editor-tools"><button type="button" class="editor-tool" title="Deshacer" (click)="undo()">↶</button><button type="button" class="editor-tool" title="Rehacer" (click)="redo()">↷</button><span class="tool-separator"></span><button type="button" class="zoom-button" title="Alejar" (click)="zoomOut()">−</button><span class="zoom-level">{{ blockCount }} bloques</span><button type="button" class="zoom-button" title="Acercar" (click)="zoomIn()">＋</button><button type="button" class="fit-button" (click)="fitWorkspace()">Fit</button><button type="button" class="code-button" [class.active]="showCode" (click)="toggleCode()">&lt;/&gt; Python</button></div></div>
+      <div class="editor-canvas">
+        <div #blocklyHost class="blockly-host" aria-label="Workspace de Blockly"></div>
+        @if (showCode) {
+          <div class="code-drawer"><div class="code-heading"><strong>Código Python generado</strong><button type="button" aria-label="Cerrar código" (click)="toggleCode()">×</button></div><pre>{{ generatedCode }}</pre></div>
+        }
+      </div>
+      <div class="editor-status"><span><i></i> Workspace listo</span><span>{{ blockCount }} bloques <b>·</b> {{ activeNodeName }}</span><span class="keyboard-hint">Arrastra bloques para programar</span></div>
+    </section>
+
+    <aside class="right-rail">
+      <div class="resize-divider" role="separator" aria-label="Ajustar ancho de Blockly y del panel lateral" (pointerdown)="startPanelResize($event)"></div>
+      <section class="simulator panel">
+        <div class="sim-instance-tabs"><button type="button" class="selected" disabled>1</button><button type="button" disabled>2</button><button type="button" disabled>3</button><button type="button" class="instance-add" disabled>＋</button></div>
+        <div class="sim-stage"><div class="sim-grid"></div><div class="sim-content"><div class="sim-icon"><svg viewBox="0 0 64 64" fill="none"><path d="M13 34c0-8 8-15 19-15s19 7 19 15-8 13-19 13-19-5-19-13Z" fill="var(--brand-focus)"/><path d="M25 20 21 9l12 8m8 4 8-8-1 13" stroke="var(--brand-focus)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="31" r="2" fill="var(--brand-toolbox)"/><circle cx="39" cy="31" r="2" fill="var(--brand-toolbox)"/><path d="m24 45-6 8m23-8 6 8" stroke="var(--brand-focus)" stroke-width="3" stroke-linecap="round"/></svg></div><span class="sim-placeholder">TURTLESIM · HUMBLE</span><strong>Simulation viewport</strong><p>Espacio reservado para conectar una instancia de turtlesim.</p></div><span class="sim-axis axis-x">X</span><span class="sim-axis axis-y">Y</span></div>
+        <div class="sim-footer"><span><span class="status-ring"></span> Sin instancia conectada</span><button type="button" disabled>Reconnect</button></div>
+      </section>
+      <section class="console panel">
+        <div class="console-heading"><strong>Console</strong><span>Sin sesión</span><button type="button" disabled aria-label="Limpiar consola">Clear</button></div>
+        <div class="console-output"><p>La salida de ROS 2 aparecerá aquí cuando se conecte una instancia.</p><span class="console-cursor">▍</span></div>
+      </section>
+    </aside>
+  </main>
+  <footer class="app-footer"><span>ROS Blocks <span class="footer-divider">/</span> Humble Hawksbill</span><span>Workspace local <span class="footer-divider">·</span> v0.1</span></footer>
+</div>
+
+<router-outlet />
