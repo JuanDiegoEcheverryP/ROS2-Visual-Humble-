@@ -211,7 +211,15 @@ export class App implements AfterViewInit, OnDestroy {
     this.aiError = '';
     this.aiResponse = '';
 
-    const blockDefinitions = JSON.stringify(this.categories, null, 2);
+    const blockDefinitions = JSON.stringify(
+      [
+        { type: 'ros2_move_turtle', fields: { SPEED: 'number (-10..10)', TURN: 'number (-6.28..6.28)' } },
+        { type: 'ros2_set_turtle_pen', fields: { RED: 'number (0..255)', GREEN: 'number (0..255)', BLUE: 'number (0..255)' } },
+        { type: 'ros2_spawn_turtle', fields: { NAME: 'string' } }
+      ],
+      null,
+      2
+    );
     const currentNodeXml = this.workspace && this.Blockly
       ? this.Blockly.Xml.domToText(this.Blockly.Xml.workspaceToDom(this.workspace))
       : '<xml></xml>';
@@ -219,6 +227,7 @@ export class App implements AfterViewInit, OnDestroy {
     const prompt = [
       'Eres un asistente experto en ROS 2 Humble, Turtlesim y Blockly.',
       'Usa la definición de los bloques disponibles y los bloques actuales del nodo para responder generando el nuevo código Python solicitado.',
+      'Además, incluye al final un bloque XML válido de Blockly (<xml xmlns="https://developers.google.com/blockly/xml">...</xml>) usando únicamente los tipos de bloques disponibles.',
       '',
       '### Definición de bloques disponibles:',
       blockDefinitions,
@@ -287,6 +296,33 @@ export class App implements AfterViewInit, OnDestroy {
       this.aiLoading = false;
       console.info('[AI Assistant] Estado final:', { provider: this.aiProvider, loading: this.aiLoading });
     }
+  }
+
+  get hasAiBlocks(): boolean {
+    return !!this.extractBlocklyXml(this.aiResponse);
+  }
+
+  applyAiBlocks(): void {
+    const xml = this.extractBlocklyXml(this.aiResponse);
+    if (!xml || !this.workspace || !this.Blockly) return;
+
+    try {
+      const dom = this.Blockly.utils.xml.textToDom(xml);
+      this.workspace.clear();
+      this.Blockly.Xml.domToWorkspace(dom, this.workspace);
+      this.aiError = '';
+      console.info('[AI Assistant] Bloques aplicados al nodo:', { node: this.activeNodeName });
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'El XML generado no es válido para Blockly.';
+      this.aiError = `No se pudieron aplicar los bloques: ${message}`;
+      console.error('[AI Assistant] Error al aplicar bloques:', err);
+    }
+  }
+
+  private extractBlocklyXml(text: string): string | null {
+    if (!text) return null;
+    const match = text.match(/<xml[\s\S]*?<\/xml>/i);
+    return match ? match[0] : null;
   }
 
   private async mountWorkspace(): Promise<void> {

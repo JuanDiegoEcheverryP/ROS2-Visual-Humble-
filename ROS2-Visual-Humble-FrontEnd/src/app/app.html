@@ -66,6 +66,9 @@
                 <p class="ai-error">{{ aiError }}</p>
               }
               @if (aiResponse) {
+                @if (hasAiBlocks) {
+                  <button type="button" class="ai-submit" (click)="applyAiBlocks()">Aplicar bloques al nodo</button>
+                }
                 <pre class="ai-response">{{ aiResponse }}</pre>
               }
             
