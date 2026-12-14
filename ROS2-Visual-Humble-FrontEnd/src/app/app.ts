@@ -26,6 +26,15 @@ export class App implements AfterViewInit, OnDestroy {
   selectedCategory = 'Turtlesim';
   blockCount = 0;
   showCode = false;
+  showAi = false;
+  aiProvider: 'gemini' | 'ollama' = 'gemini';
+  aiApiKey = '';
+  ollamaUrl = 'http://127.0.0.1:11434';
+  ollamaModel = 'qwen2.5-coder:7b';
+  aiPrompt = '';
+  aiResponse = '';
+  aiError = '';
+  aiLoading = false;
   generatedCode = '# Arrastra bloques al espacio de trabajo para generar código Python.';
   private nextNodeId = 4;
   private workspace?: BlocklyTypes.WorkspaceSvg;
@@ -44,6 +53,9 @@ export class App implements AfterViewInit, OnDestroy {
     const toolboxWidth = layout.querySelector<HTMLElement>('.toolbox')?.getBoundingClientRect().width ?? 0;
     const rightWidth = Math.max(280, Math.min(bounds.width - toolboxWidth - 470, bounds.right - event.clientX));
     layout.style.setProperty('--right-rail-width', `${rightWidth}px`);
+    if (this.workspace && this.Blockly) {
+      this.Blockly.svgResize(this.workspace);
+    }
   };
 
   private readonly stopPanelResize = (): void => {
@@ -150,7 +162,132 @@ export class App implements AfterViewInit, OnDestroy {
   zoomIn(): void { this.workspace?.zoomCenter(1); }
   zoomOut(): void { this.workspace?.zoomCenter(-1); }
   fitWorkspace(): void { this.workspace?.zoomToFit(); }
-  toggleCode(): void { this.showCode = !this.showCode; }
+  toggleCode(): void {
+    this.showCode = !this.showCode;
+    if (this.showCode) this.showAi = false;
+  }
+
+  toggleAi(): void {
+    this.showAi = !this.showAi;
+    if (this.showAi) this.showCode = false;
+  }
+
+  onAiProviderChange(event: Event): void {
+    const value = (event.target as HTMLSelectElement).value;
+    this.aiProvider = value === 'ollama' ? 'ollama' : 'gemini';
+    this.aiError = '';
+  }
+
+  onAiApiKeyInput(event: Event): void {
+    this.aiApiKey = (event.target as HTMLInputElement).value;
+  }
+
+  onOllamaUrlInput(event: Event): void {
+    this.ollamaUrl = (event.target as HTMLInputElement).value;
+  }
+
+  onOllamaModelInput(event: Event): void {
+    this.ollamaModel = (event.target as HTMLInputElement).value;
+  }
+
+  onAiPromptInput(event: Event): void {
+    this.aiPrompt = (event.target as HTMLTextAreaElement).value;
+  }
+
+  get canSubmitAi(): boolean {
+    if (this.aiLoading || !this.aiPrompt.trim()) return false;
+    if (this.aiProvider === 'ollama') {
+      return !!this.ollamaUrl.trim() && !!this.ollamaModel.trim();
+    }
+    return !!this.aiApiKey.trim();
+  }
+
+  async askAiAssistant(): Promise<void> {
+    const apiKey = this.aiApiKey.trim();
+    const question = this.aiPrompt.trim();
+    if (!this.canSubmitAi) return;
+
+    this.aiLoading = true;
+    this.aiError = '';
+    this.aiResponse = '';
+
+    const blockDefinitions = JSON.stringify(this.categories, null, 2);
+    const currentNodeXml = this.workspace && this.Blockly
+      ? this.Blockly.Xml.domToText(this.Blockly.Xml.workspaceToDom(this.workspace))
+      : '<xml></xml>';
+
+    const prompt = [
+      'Eres un asistente experto en ROS 2 Humble, Turtlesim y Blockly.',
+      'Usa la definición de los bloques disponibles y los bloques actuales del nodo para responder generando el nuevo código Python solicitado.',
+      '',
+      '### Definición de bloques disponibles:',
+      blockDefinitions,
+      '',
+      `### Bloques del nodo actual (${this.activeNodeName}) en XML:`,
+      currentNodeXml,
+      '',
+      '### Código Python actual del nodo:',
+      this.generatedCode || '# (vacío)',
+      '',
+      '### Solicitud del usuario:',
+      question
+    ].join('\n');
+
+    try {
+      if (this.aiProvider === 'ollama') {
+        const baseUrl = this.ollamaUrl.trim().replace(/\/+$/, '');
+        const endpoint = `${baseUrl}/api/generate`;
+        console.info('[AI Assistant] Conectando con Ollama:', { endpoint, model: this.ollamaModel.trim(), status: 'enviando' });
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: this.ollamaModel.trim(),
+            prompt,
+            stream: false
+          })
+        });
+        console.info('[AI Assistant] Respuesta de Ollama:', { ok: response.ok, status: response.status, statusText: response.statusText });
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data?.error || `Error HTTP ${response.status}`);
+        }
+        const text = typeof data?.response === 'string' ? data.response.trim() : '';
+        this.aiResponse = text || 'La AI no devolvió contenido.';
+        console.info('[AI Assistant] Conversación completada con Ollama:', { status: 'completado', hasContent: !!text });
+      } else {
+        console.info('[AI Assistant] Conectando con Gemini:', { model: 'gemini-2.5-flash', status: 'enviando' });
+        const response = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }]
+            })
+          }
+        );
+        console.info('[AI Assistant] Respuesta de Gemini:', { ok: response.ok, status: response.status, statusText: response.statusText });
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data?.error?.message || `Error HTTP ${response.status}`);
+        }
+        const text = data?.candidates?.[0]?.content?.parts
+          ?.map((part: { text?: string }) => part.text ?? '')
+          .join('')
+          .trim();
+        this.aiResponse = text || 'La AI no devolvió contenido.';
+        console.info('[AI Assistant] Conversación completada con Gemini:', { status: 'completado', hasContent: !!text });
+      }
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Error al consultar la AI.';
+      console.error('[AI Assistant] Error de comunicación:', { provider: this.aiProvider, status: 'error', message });
+      this.aiError = message;
+    } finally {
+      this.aiLoading = false;
+      console.info('[AI Assistant] Estado final:', { provider: this.aiProvider, loading: this.aiLoading });
+    }
+  }
 
   private async mountWorkspace(): Promise<void> {
     if (!this.blocklyHost) return;

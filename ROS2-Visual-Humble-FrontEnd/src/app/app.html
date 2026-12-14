@@ -14,7 +14,6 @@
 
   <main #studioLayout class="studio-layout">
     <aside class="toolbox panel">
-      <div class="panel-heading toolbox-heading"><h1>ROS 2 Blocks</h1><button class="icon-button" type="button" aria-label="Contraer menú">‹</button></div>
       <label class="search-box"><span aria-hidden="true">⌕</span><input type="search" placeholder="Buscar bloques de Turtlesim…" aria-label="Buscar bloques de Turtlesim" (input)="filterBlocks($event)"></label>
       <div class="category-label">CATEGORÍA</div>
       <nav class="category-list" aria-label="Categoría de bloques">
@@ -38,11 +37,39 @@
         </div>
         <button class="run-workspace" type="button" title="Ejecutar workspace" disabled>▶</button>
       </div>
-      <div class="editor-toolbar"><div class="editor-title"><strong>{{ activeNodeName }}</strong><small>Blockly · Python</small></div><div class="editor-tools"><button type="button" class="editor-tool" title="Deshacer" (click)="undo()">↶</button><button type="button" class="editor-tool" title="Rehacer" (click)="redo()">↷</button><span class="tool-separator"></span><button type="button" class="zoom-button" title="Alejar" (click)="zoomOut()">−</button><span class="zoom-level">{{ blockCount }} bloques</span><button type="button" class="zoom-button" title="Acercar" (click)="zoomIn()">＋</button><button type="button" class="fit-button" (click)="fitWorkspace()">Fit</button><button type="button" class="code-button" [class.active]="showCode" (click)="toggleCode()">&lt;/&gt; Python</button></div></div>
+      <div class="editor-toolbar"><div class="editor-title"><strong>{{ activeNodeName }}</strong><small>Blockly · Python</small></div><div class="editor-tools"><button type="button" class="editor-tool" title="Deshacer" (click)="undo()">↶</button><button type="button" class="editor-tool" title="Rehacer" (click)="redo()">↷</button><span class="tool-separator"></span><button type="button" class="zoom-button" title="Alejar" (click)="zoomOut()">−</button><span class="zoom-level">{{ blockCount }} bloques</span><button type="button" class="zoom-button" title="Acercar" (click)="zoomIn()">＋</button><button type="button" class="fit-button" (click)="fitWorkspace()">Fit</button><button type="button" class="code-button" [class.active]="showCode" (click)="toggleCode()">&lt;/&gt; Python</button><button type="button" class="ai-button" [class.active]="showAi" (click)="toggleAi()">AI Assistant</button></div></div>
       <div class="editor-canvas">
         <div #blocklyHost class="blockly-host" aria-label="Workspace de Blockly"></div>
         @if (showCode) {
           <div class="code-drawer"><div class="code-heading"><strong>Código Python generado</strong><button type="button" aria-label="Cerrar código" (click)="toggleCode()">×</button></div><pre>{{ generatedCode }}</pre></div>
+        }
+          @if (showAi) {
+          <div class="code-drawer ai-drawer">
+            
+            <div class="code-heading"><strong>AI Assistant</strong><button type="button" aria-label="Cerrar AI Assistant" (click)="toggleAi()">×</button></div>
+            
+              <div class="ai-form">
+                <select class="ai-input" aria-label="Proveedor de AI" [value]="aiProvider" (change)="onAiProviderChange($event)">
+                  <option value="gemini">Gemini (API Key)</option>
+                  <option value="ollama">Ollama (Local)</option>
+                </select>
+                @if (aiProvider === 'gemini') {
+                  <input type="password" class="ai-input" placeholder="API Key (Gemini)" aria-label="API Key" [value]="aiApiKey" (input)="onAiApiKeyInput($event)">
+                } @else {
+                  <input type="text" class="ai-input" placeholder="URL Ollama (ej. http://127.0.0.1:11434)" aria-label="URL de Ollama" [value]="ollamaUrl" (input)="onOllamaUrlInput($event)">
+                  <input type="text" class="ai-input" placeholder="Modelo (ej. qwen2.5-coder:7b)" aria-label="Modelo de Ollama" [value]="ollamaModel" (input)="onOllamaModelInput($event)">
+                }
+                <textarea class="ai-textarea" rows="3" placeholder="Escribe tu pregunta o el código que necesitas..." aria-label="Pregunta para la AI" [value]="aiPrompt" (input)="onAiPromptInput($event)"></textarea>
+                <button type="button" class="ai-submit" [disabled]="!canSubmitAi" (click)="askAiAssistant()">{{ aiLoading ? 'Consultando...' : 'Consultar AI' }}</button>
+              </div>
+              @if (aiError) {
+                <p class="ai-error">{{ aiError }}</p>
+              }
+              @if (aiResponse) {
+                <pre class="ai-response">{{ aiResponse }}</pre>
+              }
+            
+          </div>
         }
       </div>
       <div class="editor-status"><span><i></i> Workspace listo</span><span>{{ blockCount }} bloques <b>·</b> {{ activeNodeName }}</span><span class="keyboard-hint">Arrastra bloques para programar</span></div>
