@@ -1,0 +1,28 @@
+/* Violeta humo. Reemplaza los tokens de color de brand-tokens.css (deja intactos radios y anchos). */
+:root{
+  --brand-page:#141117;
+  --brand-header:#1b1820;
+  --brand-toolbox:#1f1b25;
+  --brand-canvas:#241f2b;
+  --brand-console:#0f0d12;
+  --brand-simulation:#0f0d12;
+
+  --brand-surface:#2d2735;
+  --brand-surface-raised:#393243;
+  --brand-surface-hover:#483f55;
+
+  --brand-border-soft:#41384c;
+  --brand-border:#715e8c;
+
+  --brand-text:#edeaf0;
+  --brand-text-muted:#b6acc3;
+
+  --brand-green-action:#6f5298;
+  --brand-green-hover:#614785;
+  --brand-green:#bca0e3;
+  --brand-green-secondary:#debade;
+
+  --brand-success:#72ca9e;
+  --brand-error:#ff8a93;
+  --brand-focus:#c7b0e8;
+}

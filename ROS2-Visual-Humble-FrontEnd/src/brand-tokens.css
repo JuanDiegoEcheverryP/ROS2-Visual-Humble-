@@ -36,8 +36,143 @@
   --brand-radius-control: 4px;
   --brand-radius-panel: 6px;
   --brand-border-width: 1px;
-  --brand-active-rule-width: 2px;
+  --brand-active-rule-width: 4px;
   --brand-category-stripe-width: 3px;
   --brand-gap-control: 4px;
   --brand-gap-panel: 8px;
+}
+
+:root[data-theme="emerald"] {
+  --brand-page: #bdd0c4;
+  --brand-header: #c9dad0;
+  --brand-toolbox: #d5e3da;
+  --brand-surface: #ffffff;
+  --brand-surface-raised: #f4f8f5;
+  --brand-surface-hover: #e2ede6;
+  --brand-canvas: #ffffff;
+  --brand-console: #f4f8f5;
+
+  --brand-text: #0d1711;
+  --brand-text-muted: #1f3327;
+  --brand-text-subtle: #3a5244;
+  --brand-border: #4d6b59;
+  --brand-border-soft: #8fa899;
+  --brand-focus: #1b3b29;
+
+  --brand-green: #264734;
+  --brand-green-action: #2d543e;
+  --brand-green-hover: #1f3d2c;
+  --brand-green-selected: #cfe0d5;
+  --brand-green-secondary: #3b634d;
+  --brand-simulation: #e6efe9;
+  --brand-success: #1f6b49;
+  --brand-error: #a62b36;
+}
+
+:root[data-theme="ocean"] {
+  --brand-page: #131b20;
+  --brand-header: #172128;
+  --brand-toolbox: #1b272f;
+  --brand-surface: #24333d;
+  --brand-surface-raised: #2b3d48;
+  --brand-surface-hover: #334855;
+  --brand-canvas: #10171b;
+  --brand-console: #0c1215;
+
+  --brand-text: #e7eef2;
+  --brand-text-muted: #b8c6cf;
+  --brand-text-subtle: #91a3ae;
+  --brand-border: #364e5e;
+  --brand-border-soft: #32414a;
+  --brand-focus: #b5cad6;
+
+  --brand-green: #8aa3b0;
+  --brand-green-action: #415d6b;
+  --brand-green-hover: #4c6c7c;
+  --brand-green-selected: #2b3d48;
+  --brand-green-secondary: #9cb4c2;
+  --brand-simulation: #1f2e36;
+  --brand-success: #7aa89e;
+  --brand-error: #c77b82;
+}
+
+:root[data-theme="cobalt"] {
+  --brand-page: #bcc9d9;
+  --brand-header: #c8d4e3;
+  --brand-toolbox: #d4deeb;
+  --brand-surface: #ffffff;
+  --brand-surface-raised: #f4f7fb;
+  --brand-surface-hover: #e1e9f2;
+  --brand-canvas: #ffffff;
+  --brand-console: #f4f7fb;
+
+  --brand-text: #0d1520;
+  --brand-text-muted: #1e2d42;
+  --brand-text-subtle: #394b63;
+  --brand-border: #4a607d;
+  --brand-border-soft: #8c9fb8;
+  --brand-focus: #1a2d47;
+
+  --brand-green: #253a57;
+  --brand-green-action: #2c476b;
+  --brand-green-hover: #1e334f;
+  --brand-green-selected: #cdd9e8;
+  --brand-green-secondary: #3a567d;
+  --brand-simulation: #e6ecf4;
+  --brand-success: #1f6b5e;
+  --brand-error: #a62b36;
+}
+
+:root[data-theme="slate"] {
+  --brand-page: #181a1f;
+  --brand-header: #20232a;
+  --brand-toolbox: #24272f;
+  --brand-surface: #30343f;
+  --brand-surface-raised: #3a3f4c;
+  --brand-surface-hover: #454b5a;
+  --brand-canvas: #14161a;
+  --brand-console: #0f1114;
+
+  --brand-text: #f0f2f5;
+  --brand-text-muted: #c7ccd6;
+  --brand-text-subtle: #9aa2b0;
+  --brand-border: #6d7687;
+  --brand-border-soft: #3c414d;
+  --brand-focus: #cfd6e3;
+
+  --brand-green: #a6b0c2;
+  --brand-green-action: #555e70;
+  --brand-green-hover: #677287;
+  --brand-green-selected: #3a3f4c;
+  --brand-green-secondary: #bfc7d6;
+  --brand-simulation: #272b33;
+  --brand-success: #7ec4a5;
+  --brand-error: #e07b85;
+}
+
+:root[data-theme="light"] {
+  --brand-page: #eef0f2;
+  --brand-header: #f6f7f8;
+  --brand-toolbox: #f2f4f6;
+  --brand-surface: #ffffff;
+  --brand-surface-raised: #f7f8fa;
+  --brand-surface-hover: #e6e9ed;
+  --brand-canvas: #fafbfc;
+  --brand-console: #f1f3f5;
+
+  --brand-text: #1c2126;
+  --brand-text-muted: #4b5563;
+  --brand-text-subtle: #6b7280;
+  --brand-border: #0066ff1c;
+  --brand-border-soft: #c4d4ec;
+  --brand-focus: #374151;
+
+  --brand-green: #4b5563;
+  --brand-green-action: #4b5563;
+  --brand-green-hover: #374151;
+  --brand-green-selected: #e5e7eb;
+  --brand-green-secondary: #6b7280;
+  --brand-simulation: #e5e7eb;
+  --brand-success: #2f7a5b;
+  --brand-error: #b8444e;
 }

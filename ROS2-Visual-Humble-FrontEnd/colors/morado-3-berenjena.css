@@ -1,0 +1,28 @@
+/* Berenjena. Reemplaza los tokens de color de brand-tokens.css (deja intactos radios y anchos). */
+:root{
+  --brand-page:#1b0e18;
+  --brand-header:#241422;
+  --brand-toolbox:#291626;
+  --brand-canvas:#301a2c;
+  --brand-console:#140b12;
+  --brand-simulation:#140b12;
+
+  --brand-surface:#3c2037;
+  --brand-surface-raised:#4c2946;
+  --brand-surface-hover:#603459;
+
+  --brand-border-soft:#562e50;
+  --brand-border:#a34894;
+
+  --brand-text:#f4e7f1;
+  --brand-text-muted:#cfa0c7;
+
+  --brand-green-action:#a1458a;
+  --brand-green-hover:#8b3c77;
+  --brand-green:#e28dc6;
+  --brand-green-secondary:#edc982;
+
+  --brand-success:#72ca9e;
+  --brand-error:#ff8a93;
+  --brand-focus:#ebadd6;
+}

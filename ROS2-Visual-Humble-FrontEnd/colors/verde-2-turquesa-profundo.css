@@ -1,0 +1,28 @@
+/* Turquesa profundo. Reemplaza los tokens de color de brand-tokens.css (deja intactos radios y anchos). */
+:root{
+  --brand-page:#0b1c1e;
+  --brand-header:#0f2729;
+  --brand-toolbox:#122c2e;
+  --brand-canvas:#143336;
+  --brand-console:#081516;
+  --brand-simulation:#081516;
+
+  --brand-surface:#193f43;
+  --brand-surface-raised:#205155;
+  --brand-surface-hover:#29666b;
+
+  --brand-border-soft:#245b60;
+  --brand-border:#31aeba;
+
+  --brand-text:#e6f3f4;
+  --brand-text-muted:#9bcfd4;
+
+  --brand-green-action:#1e7673;
+  --brand-green-hover:#175e5b;
+  --brand-green:#57dbd0;
+  --brand-green-secondary:#a8e6d1;
+
+  --brand-success:#72ca9e;
+  --brand-error:#ff8a93;
+  --brand-focus:#abede8;
+}

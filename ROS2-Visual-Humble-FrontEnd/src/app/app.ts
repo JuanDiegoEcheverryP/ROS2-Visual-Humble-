@@ -6,6 +6,8 @@ import type * as BlocklyTypes from 'blockly';
 type NodeTab = { id: number; name: string; kind: string };
 type BlockCategory = { name: string };
 type ToolboxBlock = { type: string; searchTerms: string[] };
+type PaletteId = 'forest' | 'emerald' | 'ocean' | 'cobalt' | 'slate' | 'light';
+type ColorPalette = { id: PaletteId; name: string; swatches: [string, string, string] };
 
 @Component({
   selector: 'app-root',
@@ -27,6 +29,16 @@ export class App implements AfterViewInit, OnDestroy {
   blockCount = 0;
   showCode = false;
   showAi = false;
+  showSettings = false;
+  selectedPalette: PaletteId = 'forest';
+  readonly colorPalettes: ColorPalette[] = [
+    { id: 'forest', name: 'Verde Oscuro', swatches: ['#111d19', '#536f5b', '#93b89e'] },
+    { id: 'emerald', name: 'Verde Claro', swatches: ['#bdd0c4', '#9bb3a4', '#466654'] },
+    { id: 'ocean', name: 'Azul Oscuro', swatches: ['#131b20', '#415d6b', '#9cb4c2'] },
+    { id: 'cobalt', name: 'Azul Claro', swatches: ['#bcc9d9', '#9aaac0', '#455b78'] },
+    { id: 'slate', name: 'Gris Pizarra', swatches: ['#181a1f', '#555e70', '#a6b0c2'] },
+    { id: 'light', name: 'Blanco Sobrio', swatches: ['#f6f7f8', '#d1d5db', '#4b5563'] }
+  ];
   aiProvider: 'gemini' | 'ollama' = 'gemini';
   aiApiKey = '';
   ollamaUrl = 'http://127.0.0.1:11434';
@@ -90,7 +102,10 @@ export class App implements AfterViewInit, OnDestroy {
   ) {}
 
   ngAfterViewInit(): void {
-    if (isPlatformBrowser(this.platformId)) void this.mountWorkspace();
+    if (isPlatformBrowser(this.platformId)) {
+      this.loadSettings();
+      void this.mountWorkspace();
+    }
   }
 
   ngOnDestroy(): void {
@@ -169,25 +184,95 @@ export class App implements AfterViewInit, OnDestroy {
 
   toggleAi(): void {
     this.showAi = !this.showAi;
-    if (this.showAi) this.showCode = false;
+    if (this.showAi) {
+      this.showCode = false;
+      this.showSettings = false;
+    }
+  }
+
+  toggleSettings(): void {
+    this.showSettings = !this.showSettings;
+  }
+
+  selectPalette(paletteId: PaletteId): void {
+    this.selectedPalette = paletteId;
+    this.applyPalette(paletteId);
+    this.saveSettings();
   }
 
   onAiProviderChange(event: Event): void {
     const value = (event.target as HTMLSelectElement).value;
     this.aiProvider = value === 'ollama' ? 'ollama' : 'gemini';
     this.aiError = '';
+    this.saveSettings();
   }
 
   onAiApiKeyInput(event: Event): void {
     this.aiApiKey = (event.target as HTMLInputElement).value;
+    this.saveSettings();
   }
 
   onOllamaUrlInput(event: Event): void {
     this.ollamaUrl = (event.target as HTMLInputElement).value;
+    this.saveSettings();
   }
 
   onOllamaModelInput(event: Event): void {
     this.ollamaModel = (event.target as HTMLInputElement).value;
+    this.saveSettings();
+  }
+
+  private applyPalette(paletteId: PaletteId): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+    if (paletteId === 'forest') {
+      document.documentElement.removeAttribute('data-theme');
+    } else {
+      document.documentElement.setAttribute('data-theme', paletteId);
+    }
+  }
+
+  private loadSettings(): void {
+    try {
+      const raw = localStorage.getItem('rosblocks.settings');
+      if (!raw) return;
+      const parsed = JSON.parse(raw) as Partial<{
+        palette: PaletteId;
+        aiProvider: 'gemini' | 'ollama';
+        aiApiKey: string;
+        ollamaUrl: string;
+        ollamaModel: string;
+      }>;
+      if (parsed.palette && this.colorPalettes.some((p) => p.id === parsed.palette)) {
+        this.selectedPalette = parsed.palette;
+        this.applyPalette(parsed.palette);
+      }
+      if (parsed.aiProvider === 'gemini' || parsed.aiProvider === 'ollama') {
+        this.aiProvider = parsed.aiProvider;
+      }
+      if (typeof parsed.aiApiKey === 'string') this.aiApiKey = parsed.aiApiKey;
+      if (typeof parsed.ollamaUrl === 'string' && parsed.ollamaUrl.trim()) this.ollamaUrl = parsed.ollamaUrl;
+      if (typeof parsed.ollamaModel === 'string' && parsed.ollamaModel.trim()) this.ollamaModel = parsed.ollamaModel;
+    } catch {
+      // Ignore malformed localStorage data
+    }
+  }
+
+  private saveSettings(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+    try {
+      localStorage.setItem(
+        'rosblocks.settings',
+        JSON.stringify({
+          palette: this.selectedPalette,
+          aiProvider: this.aiProvider,
+          aiApiKey: this.aiApiKey,
+          ollamaUrl: this.ollamaUrl,
+          ollamaModel: this.ollamaModel
+        })
+      );
+    } catch {
+      // Ignore storage quota or privacy mode errors
+    }
   }
 
   onAiPromptInput(event: Event): void {

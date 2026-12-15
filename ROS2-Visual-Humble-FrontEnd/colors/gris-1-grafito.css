@@ -1,0 +1,28 @@
+/* Gris grafito. Reemplaza los tokens de color de brand-tokens.css (deja intactos radios y anchos). */
+:root{
+  --brand-page:#131416;
+  --brand-header:#1a1b1e;
+  --brand-toolbox:#1d1f22;
+  --brand-canvas:#222428;
+  --brand-console:#0e0f11;
+  --brand-simulation:#0e0f11;
+
+  --brand-surface:#2a2d32;
+  --brand-surface-raised:#36393f;
+  --brand-surface-hover:#444850;
+
+  --brand-border-soft:#3d4148;
+  --brand-border:#697181;
+
+  --brand-text:#ebedef;
+  --brand-text-muted:#b1b6be;
+
+  --brand-green-action:#5e6b7d;
+  --brand-green-hover:#515c6c;
+  --brand-green:#9fbcd1;
+  --brand-green-secondary:#c7d3db;
+
+  --brand-success:#72ca9e;
+  --brand-error:#ff8a93;
+  --brand-focus:#bacfde;
+}

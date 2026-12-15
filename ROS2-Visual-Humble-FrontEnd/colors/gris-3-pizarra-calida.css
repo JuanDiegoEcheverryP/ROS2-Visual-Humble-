@@ -1,0 +1,28 @@
+/* Gris pizarra calido. Reemplaza los tokens de color de brand-tokens.css (deja intactos radios y anchos). */
+:root{
+  --brand-page:#161413;
+  --brand-header:#1e1c1a;
+  --brand-toolbox:#22201d;
+  --brand-canvas:#282522;
+  --brand-console:#110f0e;
+  --brand-simulation:#110f0e;
+
+  --brand-surface:#322e2a;
+  --brand-surface-raised:#3f3b36;
+  --brand-surface-hover:#504a44;
+
+  --brand-border-soft:#48423d;
+  --brand-border:#817569;
+
+  --brand-text:#efedeb;
+  --brand-text-muted:#beb8b1;
+
+  --brand-green-action:#72665a;
+  --brand-green-hover:#61574c;
+  --brand-green:#d3bc9c;
+  --brand-green-secondary:#ddd3c6;
+
+  --brand-success:#72ca9e;
+  --brand-error:#ff8a93;
+  --brand-focus:#dfcfb9;
+}

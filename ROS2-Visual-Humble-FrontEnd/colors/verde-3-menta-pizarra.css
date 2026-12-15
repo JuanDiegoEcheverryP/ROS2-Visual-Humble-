@@ -1,0 +1,28 @@
+/* Menta pizarra. Reemplaza los tokens de color de brand-tokens.css (deja intactos radios y anchos). */
+:root{
+  --brand-page:#121716;
+  --brand-header:#18201f;
+  --brand-toolbox:#1b2423;
+  --brand-canvas:#202a28;
+  --brand-console:#0d1111;
+  --brand-simulation:#0d1111;
+
+  --brand-surface:#273432;
+  --brand-surface-raised:#324340;
+  --brand-surface-hover:#405451;
+
+  --brand-border-soft:#394c48;
+  --brand-border:#608b84;
+
+  --brand-text:#eaf0ef;
+  --brand-text-muted:#adc3bf;
+
+  --brand-green-action:#327665;
+  --brand-green-hover:#296053;
+  --brand-green:#74dcba;
+  --brand-green-secondary:#a3d6e0;
+
+  --brand-success:#72ca9e;
+  --brand-error:#ff8a93;
+  --brand-focus:#adebd6;
+}

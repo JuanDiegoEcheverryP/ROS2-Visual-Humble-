@@ -1,0 +1,28 @@
+/* Gris acero azulado. Reemplaza los tokens de color de brand-tokens.css (deja intactos radios y anchos). */
+:root{
+  --brand-page:#111417;
+  --brand-header:#181c20;
+  --brand-toolbox:#1b2025;
+  --brand-canvas:#1f252b;
+  --brand-console:#0d0f12;
+  --brand-simulation:#0d0f12;
+
+  --brand-surface:#272e35;
+  --brand-surface-raised:#323b43;
+  --brand-surface-hover:#3f4a55;
+
+  --brand-border-soft:#38424c;
+  --brand-border:#5e758c;
+
+  --brand-text:#eaedf0;
+  --brand-text-muted:#acb8c3;
+
+  --brand-green-action:#4f6d82;
+  --brand-green-hover:#445d6f;
+  --brand-green:#88c1dd;
+  --brand-green-secondary:#c0d7e3;
+
+  --brand-success:#72ca9e;
+  --brand-error:#ff8a93;
+  --brand-focus:#b0d5e8;
+}

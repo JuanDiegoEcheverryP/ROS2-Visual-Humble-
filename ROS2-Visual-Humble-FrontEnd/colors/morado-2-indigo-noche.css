@@ -1,0 +1,28 @@
+/* Indigo noche. Reemplaza los tokens de color de brand-tokens.css (deja intactos radios y anchos). */
+:root{
+  --brand-page:#0f0c1d;
+  --brand-header:#151127;
+  --brand-toolbox:#17132d;
+  --brand-canvas:#1b1634;
+  --brand-console:#0b0915;
+  --brand-simulation:#0b0915;
+
+  --brand-surface:#221c40;
+  --brand-surface-raised:#2b2352;
+  --brand-surface-hover:#362c68;
+
+  --brand-border-soft:#31285d;
+  --brand-border:#4d38b2;
+
+  --brand-text:#e8e6f4;
+  --brand-text-muted:#a59bd4;
+
+  --brand-green-action:#4e3bb0;
+  --brand-green-hover:#443399;
+  --brand-green:#9f97f7;
+  --brand-green-secondary:#92d9e8;
+
+  --brand-success:#72ca9e;
+  --brand-error:#ff8a93;
+  --brand-focus:#a8a1f7;
+}

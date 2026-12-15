@@ -1,0 +1,28 @@
+/* Jade petroleo. Reemplaza los tokens de color de brand-tokens.css (deja intactos radios y anchos). */
+:root{
+  --brand-page:#0a1a1f;
+  --brand-header:#0e232a;
+  --brand-toolbox:#102830;
+  --brand-canvas:#122e37;
+  --brand-console:#081317;
+  --brand-simulation:#081317;
+
+  --brand-surface:#173945;
+  --brand-surface-raised:#1d4958;
+  --brand-surface-hover:#255c6f;
+
+  --brand-border-soft:#215363;
+  --brand-border:#2f98bc;
+
+  --brand-text:#e6f1f4;
+  --brand-text-muted:#9bc6d4;
+
+  --brand-green-action:#197663;
+  --brand-green-hover:#145d4e;
+  --brand-green:#49dfb9;
+  --brand-green-secondary:#edd282;
+
+  --brand-success:#72ca9e;
+  --brand-error:#ff8a93;
+  --brand-focus:#a8f0de;
+}

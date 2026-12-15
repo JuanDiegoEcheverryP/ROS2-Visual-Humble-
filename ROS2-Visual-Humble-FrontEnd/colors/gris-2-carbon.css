@@ -1,0 +1,28 @@
+/* Gris carbon neutro. Reemplaza los tokens de color de brand-tokens.css (deja intactos radios y anchos). */
+:root{
+  --brand-page:#141414;
+  --brand-header:#1c1c1c;
+  --brand-toolbox:#202020;
+  --brand-canvas:#252525;
+  --brand-console:#0f0f0f;
+  --brand-simulation:#0f0f0f;
+
+  --brand-surface:#2e2e2e;
+  --brand-surface-raised:#3b3b3b;
+  --brand-surface-hover:#4a4a4a;
+
+  --brand-border-soft:#424242;
+  --brand-border:#757575;
+
+  --brand-text:#ededed;
+  --brand-text-muted:#b8b8b8;
+
+  --brand-green-action:#696969;
+  --brand-green-hover:#595959;
+  --brand-green:#c2c2c2;
+  --brand-green-secondary:#dbdbdb;
+
+  --brand-success:#72ca9e;
+  --brand-error:#ff8a93;
+  --brand-focus:#cccccc;
+}

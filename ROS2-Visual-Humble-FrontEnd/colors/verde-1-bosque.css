@@ -1,0 +1,28 @@
+/* Verde bosque. Reemplaza los tokens de color de brand-tokens.css (deja intactos radios y anchos). */
+:root{
+  --brand-page:#0e1b15;
+  --brand-header:#14241d;
+  --brand-toolbox:#162921;
+  --brand-canvas:#1a3027;
+  --brand-console:#0b1410;
+  --brand-simulation:#0b1410;
+
+  --brand-surface:#203c30;
+  --brand-surface-raised:#294c3e;
+  --brand-surface-hover:#34604e;
+
+  --brand-border-soft:#2e5646;
+  --brand-border:#48a37d;
+
+  --brand-text:#e7f4ee;
+  --brand-text-muted:#a0cfbc;
+
+  --brand-green-action:#2e7a54;
+  --brand-green-hover:#266445;
+  --brand-green:#6ecf96;
+  --brand-green-secondary:#bddb9f;
+
+  --brand-success:#72ca9e;
+  --brand-error:#ff8a93;
+  --brand-focus:#b3e6c8;
+}

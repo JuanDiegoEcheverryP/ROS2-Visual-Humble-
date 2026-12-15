@@ -1,0 +1,28 @@
+/* Morado ciruela. Reemplaza los tokens de color de brand-tokens.css (deja intactos radios y anchos). */
+:root{
+  --brand-page:#170f1a;
+  --brand-header:#201424;
+  --brand-toolbox:#241729;
+  --brand-canvas:#2a1b2f;
+  --brand-console:#110b14;
+  --brand-simulation:#110b14;
+
+  --brand-surface:#34213b;
+  --brand-surface-raised:#432a4b;
+  --brand-surface-hover:#54355f;
+
+  --brand-border-soft:#4c3055;
+  --brand-border:#8b4ba0;
+
+  --brand-text:#f0e7f3;
+  --brand-text-muted:#c3a2ce;
+
+  --brand-green-action:#8d46a4;
+  --brand-green-hover:#7a3d8f;
+  --brand-green:#dc8eeb;
+  --brand-green-secondary:#eba2c7;
+
+  --brand-success:#72ca9e;
+  --brand-error:#ff8a93;
+  --brand-focus:#e4a8f0;
+}

@@ -8,6 +8,7 @@
       <button class="toolbar-button" type="button" title="Guardar espacio de trabajo"><span>Save workspace</span></button>
       <button class="toolbar-button" type="button" title="Cargar espacio de trabajo"><span>Load workspace</span></button>
       <button class="toolbar-button export" type="button" title="Exportar proyecto"><span>Export project</span></button>
+      <button class="toolbar-button settings-button" [class.active]="showSettings" type="button" title="Ajustes" aria-label="Ajustes" (click)="toggleSettings()"><span>⚙ Ajustes</span></button>
       <button class="help-button" type="button" aria-label="Ayuda">Help</button>
     </div>
   </header>
@@ -92,6 +93,69 @@
     </aside>
   </main>
   <footer class="app-footer"><span>ROS Blocks <span class="footer-divider">/</span> Humble Hawksbill</span><span>Workspace local <span class="footer-divider">·</span> v0.1</span></footer>
+
+  @if (showSettings) {
+    <div class="settings-backdrop" (click)="toggleSettings()">
+      <div class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title" (click)="$event.stopPropagation()">
+        <div class="settings-header">
+          <h2 id="settings-title">Ajustes</h2>
+          <button type="button" class="settings-close" aria-label="Cerrar ajustes" (click)="toggleSettings()">×</button>
+        </div>
+        <div class="settings-body">
+          <section class="settings-section">
+            <h3>Paleta de colores</h3>
+            <div class="palette-grid">
+              @for (palette of colorPalettes; track palette.id) {
+                <button
+                  type="button"
+                  class="palette-card"
+                  [class.selected]="selectedPalette === palette.id"
+                  (click)="selectPalette(palette.id)">
+                  <span class="palette-swatches" aria-hidden="true">
+                    @for (swatch of palette.swatches; track $index) {
+                      <span class="palette-swatch" [style.background]="swatch"></span>
+                    }
+                  </span>
+                  <span class="palette-name">{{ palette.name }}</span>
+                </button>
+              }
+            </div>
+          </section>
+
+          <section class="settings-section">
+            <h3>Credenciales de AI Assistant</h3>
+            <div class="settings-fields">
+              <label class="settings-field">
+                <span>Proveedor</span>
+                <select class="ai-input" aria-label="Proveedor de AI" [value]="aiProvider" (change)="onAiProviderChange($event)">
+                  <option value="gemini">Gemini (API Key)</option>
+                  <option value="ollama">Ollama (Local)</option>
+                </select>
+              </label>
+              @if (aiProvider === 'gemini') {
+                <label class="settings-field">
+                  <span>API Key de Gemini</span>
+                  <input type="password" class="ai-input" placeholder="AIza..." aria-label="API Key de Gemini" [value]="aiApiKey" (input)="onAiApiKeyInput($event)">
+                </label>
+              } @else {
+                <label class="settings-field">
+                  <span>URL de Ollama</span>
+                  <input type="text" class="ai-input" placeholder="http://127.0.0.1:11434" aria-label="URL de Ollama" [value]="ollamaUrl" (input)="onOllamaUrlInput($event)">
+                </label>
+                <label class="settings-field">
+                  <span>Modelo de Ollama</span>
+                  <input type="text" class="ai-input" placeholder="qwen2.5-coder:7b" aria-label="Modelo de Ollama" [value]="ollamaModel" (input)="onOllamaModelInput($event)">
+                </label>
+              }
+            </div>
+          </section>
+        </div>
+        <div class="settings-footer">
+          <button type="button" class="toolbar-button" (click)="toggleSettings()">Listo</button>
+        </div>
+      </div>
+    </div>
+  }
 </div>
 
 <router-outlet />
